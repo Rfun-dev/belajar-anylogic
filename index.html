@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Bengkel AnyLogic</title>
+<meta name="description" content="Kelas AnyLogic berbahasa Indonesia: 12 modul, 48 sub-bab, 24 tutorial dari model kosong, dan kuis.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap">
+<style>
+:root{color-scheme:light dark;--latar:light-dark(#fff,#11151d);--sisi:light-dark(#f5f7fa,#181e29);--tinta:light-dark(#1b2433,#e9edf5);--redup:light-dark(#5a6679,#a3aec0);--garis:light-dark(#dfe4ec,#2b3444);--utama:light-dark(#1f45d8,#8ea6ff);--tombol:light-dark(#1f45d8,#2f55e6);--muda:light-dark(#e9eefc,#1d2a52);--prak:light-dark(#c2410c,#ff9a5c);--prakm:light-dark(#fff0e6,#3a2114);--beres:light-dark(#0f7a55,#66d1a6);--beresm:light-dark(#e5f5ee,#12302a);--salah:light-dark(#c0321b,#ff8d78);--salahm:light-dark(#fdeeea,#381b19)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+html,body{height:100%}body{margin:0;background:var(--latar);color:var(--tinta);font:16.5px/1.7 "Plus Jakarta Sans",system-ui,sans-serif;display:grid;grid-template:64px minmax(0,1fr) 64px/328px minmax(0,1fr);overflow:hidden}
+h1,h2,h3{line-height:1.25;margin:0;font-weight:700;text-wrap:balance}h1{font-size:clamp(28px,4.4vw,40px);line-height:1.2}h2{font-size:23px}h3{font-size:19px}
+p{margin:0}a{color:var(--utama)}button,input,textarea{font:inherit;color:inherit}
+code{font:.88em "JetBrains Mono",ui-monospace,monospace;background:var(--sisi);border-radius:4px;padding:.12em .35em;overflow-wrap:anywhere}pre{margin:0;overflow-x:auto;background:var(--sisi);border-radius:8px;padding:14px 16px}pre code{background:none;padding:0;overflow-wrap:normal;line-height:1.6}
+.b{min-height:44px;padding:9px 20px;border:1px solid var(--garis);border-radius:8px;background:var(--latar);font-weight:600;font-size:15px;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;color:var(--tinta)}.b:hover{border-color:var(--utama)}.b.p{background:var(--tombol);border-color:var(--tombol);color:#fff}.b:disabled{opacity:.45;cursor:default}
+.t{background:none;border:0;color:var(--utama);font-weight:600;font-size:15px;min-height:44px;padding:0 8px;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center}
+:focus-visible{outline:3px solid var(--utama);outline-offset:2px}.redup{color:var(--redup)}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+header{grid-column:1/-1;border-bottom:1px solid var(--garis);display:flex;align-items:center;justify-content:space-between;gap:16px;padding:0 28px}
+header a{font-weight:700;font-size:18px;color:var(--tinta);text-decoration:none}#buka{display:none}
+.maju{display:flex;align-items:center;gap:12px;font-size:14px;font-weight:600;color:var(--redup)}.maju i{display:block;width:180px;height:8px;border-radius:4px;background:var(--garis);overflow:hidden}.maju b{display:block;height:100%;background:var(--utama);border-radius:4px}
+#sisi{background:var(--sisi);overflow-y:auto;padding:16px}
+#sisi details{padding:4px 0}#sisi summary{list-style:none;cursor:pointer;padding:9px 14px;border-radius:8px;font-weight:700;line-height:1.35}#sisi summary::-webkit-details-marker{display:none}#sisi summary:hover{background:var(--garis)}#sisi summary span{display:block;font-weight:400;font-size:13px;color:var(--redup);margin-top:2px}
+#sisi a{display:grid;grid-template-columns:16px minmax(0,1fr);gap:12px;align-items:start;padding:10px 14px;border-radius:8px;color:inherit;text-decoration:none;font-size:15px;line-height:1.45}#sisi a::before{content:"";width:16px;height:16px;border-radius:50%;border:2px solid light-dark(#b8c1cf,#4a566b);margin-top:3px}#sisi a:hover{background:var(--garis)}
+#sisi a.ok::before{background:var(--beres);border-color:var(--beres)}#sisi a[aria-current]{background:var(--muda);color:var(--utama);font-weight:600}#sisi a[aria-current]:not(.ok)::before{border-color:var(--utama)}
+@media(max-width:1000px){body{grid-template-columns:minmax(0,1fr)}header{padding:0 16px}#buka{display:inline-flex;padding:0}header a{font-size:16px}.maju i{width:80px}#sisi{position:fixed;inset:64px auto 64px 0;width:min(330px,88vw);z-index:20;transform:translateX(-102%);visibility:hidden;transition:transform .2s,visibility .2s;border-right:1px solid var(--garis)}#sisi.buka{transform:none;visibility:visible}#tirai{position:fixed;inset:64px 0;background:#0008;z-index:19}}
+@media(max-width:420px){header a{display:none}}
+</style>
+<header><button class="t" id="buka" aria-expanded="false" aria-controls="sisi">Daftar materi</button><a href="#kelas">Bengkel AnyLogic</a><div class="maju"><i><b id="bar" style="width:0"></b></i><span id="pct">0%</span></div></header>
+<nav id="sisi" aria-label="Daftar materi"></nav><div id="tirai" hidden></div>
+
+<style>
+main{overflow-y:auto;padding:44px 28px 90px;transition:padding .2s}main>article{max-width:780px;margin:0 auto;display:grid;gap:26px}
+@media(min-width:1280px){body.chat main{padding-right:424px}}@media(max-width:600px){main{padding:26px 16px 96px}}
+.asal{font-size:14px;font-weight:600;color:var(--utama)}.asal.pr{color:var(--prak)}.buka1{font-size:18px;color:var(--redup)}
+.bagian{display:grid;gap:14px}.bagian ul,.bagian ol{margin:0;padding-left:22px;display:grid;gap:6px}
+.lk{display:grid;gap:14px;padding-bottom:12px}.lk>div:first-child{display:grid;grid-template-columns:32px minmax(0,1fr);gap:14px;align-items:center}.no{width:32px;height:32px;border-radius:50%;background:var(--utama);color:var(--latar);font-weight:700;font-size:15px;display:grid;place-items:center}.pr .no{background:var(--prak)}
+.lk label{display:inline-flex;gap:10px;align-items:center;font-size:15px;color:var(--redup);cursor:pointer;min-height:36px;justify-self:start}.lk input{width:20px;height:20px;accent-color:light-dark(#0f7a55,#66d1a6)}
+.gb{display:block;width:100%;padding:0;border:1px solid var(--garis);border-radius:8px;overflow:hidden;background:#fff;cursor:zoom-in;line-height:0}.gb svg,dialog svg{width:100%;height:auto;display:block}.m{font-family:"JetBrains Mono",monospace}
+.arti{margin:0;display:grid;gap:12px}.arti dt{font-weight:700}.arti dd{margin:0}
+.kenapa,.fungsi{display:grid;gap:6px}.kenapa h3,.fungsi h3{font-size:16px}.fungsi{background:var(--sisi);border-radius:10px;padding:14px 18px;font-size:15.5px;line-height:1.6}.fungsi dl{margin:0;display:grid;gap:12px}.fungsi dd{margin:2px 0 0}.fungsi span{color:var(--redup)}.fungsi code{background:none;padding:0;font-weight:600}
+.scroll{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:15.5px;line-height:1.5}th,td{text-align:left;vertical-align:top;padding:9px 14px 9px 0;border-bottom:1px solid var(--garis)}th{font-weight:700;border-color:var(--redup)}@media(max-width:600px){table{font-size:14px}th,td{padding-right:10px}}
+.atur{display:grid;gap:0;border:1px solid var(--garis);border-radius:10px;padding:14px 18px 6px}.atur h3{font-size:16px;padding-bottom:10px}.atur dl{margin:0}.atur dl>div{display:grid;grid-template-columns:minmax(0,210px) minmax(0,1fr);gap:4px 18px;padding:10px 0;border-top:1px solid var(--garis)}.atur dt{font-weight:600;font-size:15px}.atur dt small{display:block;font-weight:400;color:var(--redup);font-size:13px}.atur dd{margin:0;font-size:15px;line-height:1.6}.atur dd p{color:var(--redup);margin-top:3px}.atur dd pre code{white-space:pre-wrap;overflow-wrap:anywhere}.atur dd pre+.t{padding:0}.atur .buka{display:block;padding:8px 0}.atur .buka dt{font-size:14px;color:var(--redup)}@media(max-width:560px){.atur dl>div{grid-template-columns:1fr}}
+.rumus{background:var(--sisi);border-radius:8px;padding:12px 16px;font-weight:600;overflow-x:auto}
+details.fungsi{display:block;border:0;padding:12px 18px}details.fungsi dl{padding-top:12px}
+.kotak ul{margin:0;padding-left:20px;display:grid;gap:4px}
+.ket{font-size:14px;color:var(--redup)}
+.kotak{border-radius:10px;padding:18px 20px;display:grid;gap:10px;background:var(--sisi)}.kotak.pr{background:var(--prakm)}.kotak.ya{background:var(--beresm)}.kotak.no2{background:var(--salahm)}
+.data{display:grid;gap:0;margin:0}.data div{display:grid;grid-template-columns:minmax(0,190px) minmax(0,1fr);gap:4px 18px;padding:10px 0;border-top:1px solid light-dark(#f0cfb8,#5a3823)}.data dt{font-weight:600}.data dd{margin:0}@media(max-width:520px){.data div{grid-template-columns:1fr}}
+.ukur{display:flex;flex-wrap:wrap;gap:10px}.ukur input,.in{min-height:44px;border:1px solid var(--redup);border-radius:8px;background:var(--latar);padding:8px 12px;font-size:16px}.ukur input{width:180px}
+details.sl{border-top:1px solid var(--garis);padding:12px 0}details.sl summary{cursor:pointer;font-weight:600}details.sl p{margin-top:8px}
+.soal{display:grid;gap:12px;padding-bottom:22px}.ops{display:grid;gap:8px}.ops button{text-align:left;padding:12px 16px;border:1px solid var(--garis);border-radius:8px;background:var(--latar);cursor:pointer;min-height:44px;line-height:1.5}.ops button:hover:not(:disabled){border-color:var(--utama);background:var(--muda)}.ops button:disabled{cursor:default}.ops .ya{border-color:var(--beres);background:var(--beresm)}.ops .no2{border-color:var(--salah);background:var(--salahm)}
+.muka{display:grid;gap:18px}.mod{list-style:none;margin:0;padding:0;border-top:1px solid var(--garis)}.mod a{display:grid;grid-template-columns:36px minmax(0,1fr) auto;gap:14px;padding:16px 4px;border-bottom:1px solid var(--garis);color:inherit;text-decoration:none}.mod a:hover h3{color:var(--utama)}.mod b{font-size:22px;color:var(--utama);line-height:1.2}.mod p{font-size:15px;color:var(--redup);line-height:1.5;margin-top:3px}.mod span{font-size:14px;color:var(--redup);white-space:nowrap}
+dialog{border:0;padding:0;width:min(1200px,96vw);max-height:92vh;border-radius:10px;background:#fff;overflow:auto}dialog::backdrop{background:#000a}dialog div{min-width:860px}dialog button{position:sticky;left:0;top:0;background:#fff!important;color:#1b2433!important;margin:8px}
+</style>
+<main id="isi" tabindex="-1"></main>
+
+<style>
+#lanjut{margin-left:auto}footer{grid-column:1/-1;border-top:1px solid var(--garis);display:flex;align-items:center;justify-content:space-between;gap:12px;padding:0 28px;background:var(--latar);z-index:10}footer span{font-size:15px;color:var(--redup);font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+@media(max-width:600px){footer{padding:0 12px}footer span{display:none}}
+#gel{position:fixed;right:24px;bottom:84px;z-index:15;min-height:52px;padding:0 22px;border:0;border-radius:26px;background:var(--tombol);color:#fff;font-weight:700;font-size:15px;cursor:pointer;box-shadow:0 10px 28px #12204a40;display:inline-flex;align-items:center;gap:10px}
+#tutor{position:fixed;right:24px;bottom:84px;width:376px;height:min(600px,calc(100% - 168px));z-index:16;background:var(--latar);border:1px solid var(--garis);border-radius:16px;box-shadow:0 14px 40px #12204a40;display:grid;grid-template-rows:auto auto minmax(0,1fr) auto;overflow:hidden}
+#tutor>div:first-child{background:var(--tombol);color:#fff;display:flex;justify-content:space-between;align-items:center;padding:4px 8px 4px 18px}#tutor>div:first-child button{color:#fff;font-weight:500}
+#mode{display:flex;gap:6px;padding:10px 14px;border-bottom:1px solid var(--garis)}#mode button{flex:1;border:0;background:none;border-radius:6px;min-height:36px;font-size:14px;font-weight:600;color:var(--redup);cursor:pointer;padding:0 4px}#mode [aria-pressed=true]{background:var(--muda);color:var(--utama)}
+#chat{overflow-y:auto;padding:16px 18px;display:flex;flex-direction:column;gap:14px;font-size:15px;line-height:1.6}.u{align-self:flex-end;background:var(--muda);border-radius:12px;padding:9px 14px;max-width:88%;white-space:pre-wrap;overflow-wrap:anywhere}.a{display:grid;gap:9px}.a ul,.a ol{margin:0;padding-left:20px}.a pre{padding:10px 12px;font-size:13.5px}
+.saran{display:grid;gap:8px}.saran button{text-align:left;border:1px solid var(--garis);border-radius:8px;background:none;padding:9px 12px;min-height:44px;cursor:pointer;font-size:14.5px;line-height:1.45}.saran button:hover{border-color:var(--utama)}
+#fT{border-top:1px solid var(--garis);padding:12px 14px;display:grid;gap:6px}#tQ{width:100%;resize:none}.alat{display:flex;align-items:center;gap:2px;flex-wrap:wrap}.alat .t{font-size:14px;padding:0 6px;min-height:40px}.alat label{font-size:14px;display:inline-flex;gap:6px;align-items:center;min-height:40px;padding:0 6px}.alat .b{margin-left:auto;min-height:40px;padding:6px 18px}
+@media(max-width:600px){#gel{right:16px;bottom:78px}#tutor{inset:0;width:auto;height:auto;border:0;border-radius:0;z-index:30}}
+</style>
+<footer><a class="t" id="mundur">Sebelumnya</a><span id="judul"></span><button class="b p" id="lanjut">Selanjutnya</button></footer>
+<button id="gel" aria-expanded="false" aria-controls="tutor"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M3 4h14v10H9l-4 3v-3H3z"/></svg>Tanya tutor</button>
+<section id="tutor" role="dialog" aria-label="Tutor AI" hidden>
+<div><b>Tutor AI</b><span><button class="t" id="tC">Obrolan baru</button><button class="t" id="tutup">Tutup</button></span></div>
+<div id="mode"></div><div id="chat" aria-live="polite"></div>
+<form id="fT"><textarea id="tQ" class="in" rows="2" aria-label="Pesan untuk tutor" placeholder="Tanya tentang halaman ini"></textarea><div class="alat"><button class="t" type="button" id="tG" hidden>Lampirkan gambar</button><input type="file" id="tF" accept="image/png,image/jpeg,image/webp" hidden><label id="tWL" hidden><input type="checkbox" id="tW"> Cari web</label><button class="b" type="button" id="tX" hidden>Hentikan</button><button class="b p" id="tS">Kirim</button></div></form>
+</section>
+<dialog id="zoom" aria-label="Gambar diperbesar"><button class="b" id="zt">Tutup</button><div id="zi"></div></dialog>
+<script src="gambar.js"></script><script src="modul.js"></script><script src="materi1.js"></script><script src="materi2.js"></script><script src="sub.js"></script><script src="tutor.js"></script><script src="narasi1.js"></script><script src="narasi2.js"></script><script src="app.js"></script>
+</body>
+</html>
